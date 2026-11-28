@@ -36,9 +36,9 @@ public class GradeTracker {
                     }
                 }
 
-                // Adds the grades cutoffs;
+                // Adds the grades cutoffs
                 // Used a for loop with a predetermined number of letter grades; If cutoff is rejected, i--
-                // disconsiders the try;
+                // ignores the try
                 int quant = Integer.parseInt(IO.readln("How many letter grades are there? "));
                 for (int i = 0; i < quant; i++) {
                     String grade = IO.readln("Enter a letter grade: ");
@@ -54,10 +54,45 @@ public class GradeTracker {
                 IO.println("The course has been added");
 
             }
-            if (command.equals("2")) {}
-            if (command.equals("3")) {}
-            if (command.equals("4")) {}
+            if (command.equals("2")) {
+                IO.println("Courses added: ");
+                boolean found = false;
+                for (int i = 0; i < courses.size(); i++) {
+                    IO.println(courses.get(i).getName());
+                }
+                String courseName = IO.readln("Enter course name: ");
+                for (Course course : courses) {
+                    if (courseName.equals(course.getName())) {
+                        found = true;
+                        String assignmentName = IO.readln("Enter assignment name: ");
+                        double assignmentWorth = Double.parseDouble(IO.readln("Enter assignment worth: "));
+                        String assignmentCategory = IO.readln("Enter category name: ");
+                        double assignmentGrade = Double.parseDouble(IO.readln("Enter assignment grade: "));
+                        try {
+                            Assignment assignment = new Assignment(assignmentName, assignmentCategory, assignmentGrade, assignmentWorth);
+                            if (course.addAssignment(assignment)) {
+                                IO.println("The assignment has been added.");
+                            } else {
+                                IO.println("This category does not exist.");
+                            }
+                        } catch (IllegalArgumentException e) {
+                            IO.println("Invalid assignment.");
+                        }
+                        break;
+                    }
+                }
+                if (!found) {
+                    IO.println("The course does not exist.");
+                }
+            }
+
+            if (command.equals("3")) {
+            }
+            if (command.equals("4")) {
+            }
 
         }
     }
 }
+
+
