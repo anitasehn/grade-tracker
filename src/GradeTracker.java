@@ -1,6 +1,4 @@
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.*;
 import java.util.ArrayList;
 
 public class GradeTracker {
@@ -28,16 +26,59 @@ public class GradeTracker {
                 out.print(course.getCourseInfo());
             }
         } catch (IOException e) {
-            IO.println(e.getMessage());
+            IO.println("Could not read the file.");
         }
     }
+
+    // First exception is empty to account for first time user
+
+    public static void loadCourses(ArrayList<Course> courses) {
+        try (BufferedReader in = new BufferedReader(new FileReader("courses.txt"))) {
+            String line;
+            Course course = null;
+
+            while ((line = in.readLine()) != null) {
+                String[] parts = line.split(",");
+                String label = parts[0];
+                if (label.equals("COURSE")) {
+                    course = new Course(parts[1]);
+                    courses.add(course);
+                } else if (label.equals("CATEGORIES")) {
+                    for (int i = 1; i < parts.length; i+=2) {
+                        course.addCategory(parts[i], Double.parseDouble(parts[i+1]));
+                    }
+                } else if (label.equals("CUTOFF")) {
+                    for (int i = 1; i < parts.length; i+=2) {
+                        course.addCutoff(parts[i], Double.parseDouble(parts[i+1]));
+                    }
+                } else if (label.equals("ASSIGNMENT")) {
+                    String name = parts[1];
+                    String category = parts[2];
+                    double worth = Double.parseDouble(parts[4]);
+                    double score = Double.parseDouble(parts[3]);
+                    Assignment assignment = new Assignment(name, category, score, worth);
+                    course.addAssignment(assignment);
+                }
+
+            }
+        } catch (FileNotFoundException e) {
+
+        }  catch (IOException e) {
+            IO.println("Could not read the file.");
+        }
+    }
+
 
     public static void main() {
 
         IO.println("Hello, student!");
 
+
         String command = "0";
         ArrayList<Course> courses = new ArrayList<>();
+
+        loadCourses(courses);
+
 
         while (!(command.equals("5"))) {
             IO.println("Menu:");
