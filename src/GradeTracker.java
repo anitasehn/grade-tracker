@@ -1,6 +1,23 @@
 import java.util.ArrayList;
 
 public class GradeTracker {
+
+    // Searches for a course inside a course list
+
+    public static Course courseSearcher(ArrayList<Course> courses) {
+        IO.println("Courses Added: ");
+        for (int i = 0; i < courses.size(); i++) {
+            IO.println(courses.get(i).getName());
+        }
+        String courseName = IO.readln("Enter course name: ");
+
+        for (Course course : courses) {
+            if (courseName.equals(course.getName())) {
+                return course;
+            }
+        }
+        return null;
+    }
     public static void main() {
 
         IO.println("Hello, student!");
@@ -39,6 +56,7 @@ public class GradeTracker {
                 // Adds the grades cutoffs
                 // Used a for loop with a predetermined number of letter grades; If cutoff is rejected, i--
                 // ignores the try
+
                 int quant = Integer.parseInt(IO.readln("How many letter grades are there? "));
                 for (int i = 0; i < quant; i++) {
                     String grade = IO.readln("Enter a letter grade: ");
@@ -55,65 +73,69 @@ public class GradeTracker {
 
             }
             if (command.equals("2")) {
-                IO.println("Courses added: ");
-                boolean found = false;
-                for (int i = 0; i < courses.size(); i++) {
-                    IO.println(courses.get(i).getName());
-                }
-                String courseName = IO.readln("Enter course name: ");
-                for (Course course : courses) {
-                    if (courseName.equals(course.getName())) {
-                        found = true;
-                        String assignmentName = IO.readln("Enter assignment name: ");
-                        double assignmentWorth = Double.parseDouble(IO.readln("Enter assignment worth: "));
-                        String assignmentCategory = IO.readln("Enter category name: ");
-                        double assignmentGrade = Double.parseDouble(IO.readln("Enter assignment grade: "));
-                        try {
-                            Assignment assignment = new Assignment(assignmentName, assignmentCategory, assignmentGrade, assignmentWorth);
-                            if (course.addAssignment(assignment)) {
-                                IO.println("The assignment has been added.");
-                            } else {
-                                IO.println("This category does not exist.");
-                            }
-                        } catch (IllegalArgumentException e) {
-                            IO.println("Invalid assignment.");
+                Course course = courseSearcher(courses);
+                if (!(course == null)){
+                    String assignmentName = IO.readln("Enter assignment name: ");
+                    double assignmentWorth = Double.parseDouble(IO.readln("Enter assignment worth: "));
+                    String assignmentCategory = IO.readln("Enter category name: ");
+                    double assignmentGrade = Double.parseDouble(IO.readln("Enter assignment grade: "));
+                    try {
+                        Assignment assignment = new Assignment(assignmentName, assignmentCategory, assignmentGrade, assignmentWorth);
+                        if (course.addAssignment(assignment)) {
+                            IO.println("The assignment has been added.");
+                        } else {
+                            IO.println("This category does not exist.");
                         }
-                        break;
+                    } catch (IllegalArgumentException e) {
+                        IO.println("Invalid assignment.");
                     }
-                }
-                if (!found) {
+                } else {
                     IO.println("The course does not exist.");
                 }
             }
 
             if (command.equals("3")) {
-                boolean found = false;
-                for (int i = 0; i < courses.size(); i++) {
-                    IO.println(courses.get(i).getName());
-                }
-                String courseName = IO.readln("Enter course name: ");
-                for (Course course : courses) {
-                    if (courseName.equals(course.getName())) {
-                        found = true;
-                        double grade = course.getTotalGrade();
-                        String letterGrade = course.getLetterGrade();
-                        if (grade != -1) {
-                            IO.println("Your current score is " + String.format("%.2f", grade) + "%.");
-                            IO.println("Letter grade: " + letterGrade + ".");
-                        } else {
-                            IO.println("This course has no graded assignments.");
-                        }
-                        break;
+                Course course = courseSearcher(courses);
+                if (!(course == null)){
+                    double grade = course.getTotalGrade();
+                    String letterGrade = course.getLetterGrade();
+                    if (grade != -1) {
+                        IO.println("Your current score is " + String.format("%.2f", grade) + "%.");
+                        IO.println("Letter grade: " + letterGrade + ".");
+                    } else {
+                        IO.println("This course has no graded assignments.");
                     }
-                }
-                if (!found) {
+                }else {
                     IO.println("The course does not exist.");
                 }
             }
 
-            if (command.equals("4")) {}
+            if (command.equals("4")) {
+                Course course = courseSearcher(courses);
+                if (!(course == null)) {
+                    String targetGrade = IO.readln("Enter target grade: ");
+                    if (course.getCutoff(targetGrade) == -1) {
+                        IO.println("Invalid target grade.");
+                    } else {
+                        double needed = course.getPointsNeeded(targetGrade);
+                        double avgPercentageNeeded = needed * 100 / (100 - course.getGradedWeight());
+                        if (needed <= 0) {
+                            IO.println("Congrats! The target grade has already been reached.");
+                        } else if (avgPercentageNeeded > 100) {
+                            IO.println("The target grade is impossible.");
+                        } else {
+                            IO.println("You need " + String.format("%.2f", avgPercentageNeeded)+ "% average on remaining " +
+                                    "work to reach target grade.");
+                        }
+                    }
+                } else {
+                    IO.println("The course does not exist.");
+                }
+
+            }
         }
     }
 }
+
 
 
