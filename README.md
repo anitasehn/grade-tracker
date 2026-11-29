@@ -38,7 +38,94 @@ java -cp out GradeTracker
  
 ## Example Run
  
-PASTE_REAL_TERMINAL_OUTPUT_HERE
+Hello, student!
+Menu:
+1. Add course
+2. Add assignment
+3. Calculate current grade
+4. What do I need to achieve target grade?
+5. Best and worst case projection
+6. Quit
+Select a number: 1
+Enter a course name: CS 180
+Enter category name: HW
+Enter category weight: 40
+The category has been added.
+Enter category name: Exam
+Enter category weight: 60
+The category has been added.
+How many letter grades are there? 2
+Enter a letter grade: A
+Enter the letter grade cutoff: 90
+The grade has been added.
+Enter a letter grade: B
+Enter the letter grade cutoff: 80
+The grade has been added.
+The course has been added.
+Menu:
+1. Add course
+2. Add assignment
+3. Calculate current grade
+4. What do I need to achieve target grade?
+5. Best and worst case projection
+6. Quit
+Select a number: 2
+Courses Added: 
+CS 180
+Enter course name: CS 180
+Enter assignment name: HW 1
+Enter assignment worth: 40
+Enter category name: HW
+Enter assignment grade: 30
+The assignment has been added.
+Menu:
+1. Add course
+2. Add assignment
+3. Calculate current grade
+4. What do I need to achieve target grade?
+5. Best and worst case projection
+6. Quit
+Select a number: 3
+Courses Added: 
+CS 180
+Enter course name: CS 180
+Your current score is 75.00%.
+Letter grade: Your grade is below all cutoffs.
+Menu:
+1. Add course
+2. Add assignment
+3. Calculate current grade
+4. What do I need to achieve target grade?
+5. Best and worst case projection
+6. Quit
+Select a number: 4
+Courses Added: 
+CS 180
+Enter course name: CS 180
+Enter target grade: B
+You need 83.33% average on remaining work to reach target grade.
+Menu:
+1. Add course
+2. Add assignment
+3. Calculate current grade
+4. What do I need to achieve target grade?
+5. Best and worst case projection
+6. Quit
+Select a number: 5
+Courses Added: 
+CS 180
+Enter course name: CS 180
+Worst case: 30.00%
+Best case: 90.00%
+Menu:
+1. Add course
+2. Add assignment
+3. Calculate current grade
+4. What do I need to achieve target grade?
+5. Best and worst case projection
+6. Quit
+Select a number: 6
+
  
 ## Limitations
  
