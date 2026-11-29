@@ -129,5 +129,39 @@ public class Course {
         }
         return letter;
     }
+
+    // Returns cutoff for certain Letter Grade. If it isn't found, returns -1
+
+    public double getCutoff(String letterGrade) {
+        double gradeCutoff = -1;
+
+        for (int i = 0; i < letterGrades.size(); i++) {
+            if (letterGrade.equals(letterGrades.get(i))) {
+                gradeCutoff = cutoffs.get(i);
+            }
+        }
+        return gradeCutoff;
+    }
+
+    // Returns the total weight of categories with grades so to calculate current grade out of total
+    public double getGradedWeight() {
+        double totalWeight = 0.0;
+        for (int i = 0; i < categories.size(); i++){
+            if (getCategoryGrade(categories.get(i)) >= 0){
+                totalWeight += categoryWeights.get(i);
+            }
+        }
+        return totalWeight;
+    }
+
+    public double getPointsNeeded(String target) {
+        double gradedWeight = getGradedWeight();
+        if (gradedWeight == 0) {
+            return getCutoff(target);
+        }
+        double gradeWithUngraded = getTotalGrade() * gradedWeight / 100.0;
+
+        return getCutoff(target) - gradeWithUngraded;
+    }
 }
 
