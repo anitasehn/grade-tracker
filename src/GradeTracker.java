@@ -1,3 +1,6 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class GradeTracker {
@@ -18,6 +21,17 @@ public class GradeTracker {
         }
         return null;
     }
+
+    public static void saveCourses(ArrayList<Course> courses) {
+        try (PrintWriter out = new PrintWriter(new FileWriter("courses.txt"))){
+            for (Course course : courses) {
+                out.print(course.getCourseInfo());
+            }
+        } catch (IOException e) {
+            IO.println(e.getMessage());
+        }
+    }
+
     public static void main() {
 
         IO.println("Hello, student!");
@@ -71,10 +85,9 @@ public class GradeTracker {
                 courses.add(course);
                 IO.println("The course has been added");
 
-            }
-            if (command.equals("2")) {
+            } else if (command.equals("2")) {
                 Course course = courseSearcher(courses);
-                if (!(course == null)){
+                if (!(course == null)) {
                     String assignmentName = IO.readln("Enter assignment name: ");
                     double assignmentWorth = Double.parseDouble(IO.readln("Enter assignment worth: "));
                     String assignmentCategory = IO.readln("Enter category name: ");
@@ -92,11 +105,9 @@ public class GradeTracker {
                 } else {
                     IO.println("The course does not exist.");
                 }
-            }
-
-            if (command.equals("3")) {
+            } else if (command.equals("3")) {
                 Course course = courseSearcher(courses);
-                if (!(course == null)){
+                if (!(course == null)) {
                     double grade = course.getTotalGrade();
                     String letterGrade = course.getLetterGrade();
                     if (grade != -1) {
@@ -105,12 +116,10 @@ public class GradeTracker {
                     } else {
                         IO.println("This course has no graded assignments.");
                     }
-                }else {
+                } else {
                     IO.println("The course does not exist.");
                 }
-            }
-
-            if (command.equals("4")) {
+            } else if (command.equals("4")) {
                 Course course = courseSearcher(courses);
                 if (!(course == null)) {
                     String targetGrade = IO.readln("Enter target grade: ");
@@ -124,7 +133,7 @@ public class GradeTracker {
                         } else if (avgPercentageNeeded > 100) {
                             IO.println("The target grade is impossible.");
                         } else {
-                            IO.println("You need " + String.format("%.2f", avgPercentageNeeded)+ "% average on remaining " +
+                            IO.println("You need " + String.format("%.2f", avgPercentageNeeded) + "% average on remaining " +
                                     "work to reach target grade.");
                         }
                     }
@@ -132,8 +141,14 @@ public class GradeTracker {
                     IO.println("The course does not exist.");
                 }
 
+            } else if (command.equals("5")) {
+                saveCourses(courses);
+            } else {
+                IO.println("Invalid command.");
             }
         }
+
+
     }
 }
 

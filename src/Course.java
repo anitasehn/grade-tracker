@@ -163,5 +163,44 @@ public class Course {
 
         return getCutoff(target) - gradeWithUngraded;
     }
+
+    public String getCourseInfo() {
+        String description = "";
+        description += "COURSE," + name + "\n";
+        description += "CATEGORIES,";
+
+        for (int i = 0; i < categories.size(); i++){
+            if (i != 0){
+                description += ",";
+            }
+            description += categories.get(i) + ",";
+            description += categoryWeights.get(i);
+        }
+
+        description += "\n";
+        description += "CUTOFF,";
+
+        for (int i = 0; i < letterGrades.size(); i++){
+            if (i != 0){
+                description += ",";
+            }
+            description += letterGrades.get(i) + ",";
+            description += cutoffs.get(i);
+        }
+
+        description += "\n";
+
+        for (Assignment assignment : assignments) {
+            description += "ASSIGNMENT,";
+            description += assignment.getName() + ",";
+            description += assignment.getCategory() + ",";
+            description +=  assignment.getScore()  + ",";
+            description +=  assignment.getWorth();
+            description += "\n";
+        }
+
+
+        return description;
+    }
 }
 
