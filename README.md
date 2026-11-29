@@ -1,31 +1,63 @@
 **Grade Tracker**
 
-A Java command-line tool for keeping track of your grades in one place. You enter a course's syllabus weights and grade cutoffs along with your scores, and it calculates your current grade and the average you need on the remaining work to reach a target grade.
+A Java command-line tool that tracks your course grades and shows what you need to reach a target grade.
 
-**Project goal**
+**The Problem**
 
-Unites all the grades in one place, so you can see your current grade in each course and know what you need on the next assignment or exam to reach the grade I want, early enough to do something about it.
+Course grades depend on category weights and cutoffs, so it can be hard to tell where you stand. Grade Tracker keeps your courses in one place and shows your current grade and the average you need on the remaining work, early enough to do something about it.
 
-**MVP scope (version 1.0)**
+**How It Works**
+You add a course with category weights (totaling 100) and letter grade cutoffs.
+You enter each assignment's category, score, and worth.
+The program calculates your current weighted grade and letter grade.
+For a target letter grade, it shows the average you need on the remaining work, or whether the target is already secured or impossible.
+It also shows your worst case (zero on the remaining work) and best case (full marks, without extra credit).
 
-Add a course with category weights (homework, exams, etc.) and grade cutoffs
-Enter scores for each assignment
-Calculate the current weighted grade and letter grade
-"What do I need" calculator: the average needed on the remaining work to reach a target grade
-Save and load courses from a file so data persists between runs
+GradeTracker handles the menu, input, saving, and loading. Course stores a course's data and does the grade calculations. Assignment stores and validates one score.
 
-
-**Future plans (V2.0+)**
-Grade projection with best-case and worst-case final grades
-Edit or delete a score or course
-Handle special rules like "drop the lowest homework"
-Overview of all courses together, with a GPA estimate
-
-**Tech stack**
-Language: Java (command-line program)
-Libraries: none for the MVP, only the Java standard library (Scanner, ArrayList, java.io)
-Data storage: a plain text file (courses.txt) in a simple comma-separated format
-Data sources: none, since all data is entered manually
-Version control: Git and GitHub
-
+**System diagram**
 ![System Diagram](SystemDiagram.png)
+
+**Tech Stack**
+Language: Java (JDK 25), command line
+Libraries: Java standard library only (IO, ArrayList, Collections, java.io)
+Data storage: a comma-separated text file, courses.txt
+Tools: IntelliJ IDEA, Git, GitHub
+
+**Setup**
+
+You need JDK 25 and Git. In a terminal, run:
+
+git clone https://github.com/anitasehn/grade-tracker.git
+cd grade-tracker
+javac -d out src/*.java
+java -cp out GradeTracker
+
+Saving: choose 6 (Quit) to save. Closing the program any other way loses the changes from that session. Saved courses load the next time you run the program from the same folder.
+
+**Example Run**
+
+PASTE_REAL_TERMINAL_OUTPUT_HERE
+
+**Limitations**
+A category with at least one score is treated as fully graded in the target and best/worst case results.
+Course names, category names, and letter grades are case-sensitive when you type them again.
+Names cannot contain commas.
+Courses and scores cannot be edited or deleted in the program.
+Roadmap
+[x] Add a course with category weights and grade cutoffs
+[x] Enter scores for each assignment
+[x] Calculate the current weighted grade and letter grade
+[x] "What do I need" calculator for a target grade
+[x] Save and load courses from a file
+[x] Best-case and worst-case grade projection (Schedule feature)
+[ ] Edit or delete a score or course
+[ ] Special rules such as "drop the lowest homework"
+[ ] Overview of all courses with a GPA estimate
+
+
+**Demo**
+
+Video walkthrough: PASTE_VIDEO_LINK_HERE
+
+
