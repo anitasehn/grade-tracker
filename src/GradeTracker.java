@@ -3,6 +3,49 @@ import java.util.ArrayList;
 
 public class GradeTracker {
 
+    // Asks again so that a typing mistake doesn't crash the program
+    public static double readDouble(String prompt) {
+        while (true) {
+            try {
+                double value = Double.parseDouble(IO.readln(prompt));
+                if (Double.isFinite(value)) {
+                    return value;
+                }
+            } catch (NumberFormatException e) {
+                // The message below covers this and non-finite values
+            }
+            IO.println("Please enter a valid number.");
+        }
+    }
+
+    public static int readPositiveInt(String prompt) {
+        while (true) {
+            try {
+                int value = Integer.parseInt(IO.readln(prompt).trim());
+                if (value > 0) {
+                    return value;
+                }
+            } catch (NumberFormatException e) {
+                // The message below covers this and values below 1
+            }
+            IO.println("Please enter a whole number above 0.");
+        }
+    }
+
+    // Commas separate values in courses.txt, so a comma in a name would break loading
+    public static String readName(String prompt) {
+        while (true) {
+            String name = IO.readln(prompt).trim();
+            if (!name.isEmpty() && !name.contains(",")) {
+                return name;
+            }
+            IO.println("Please enter a name without commas.");
+        }
+    }
+
+
+
+
     // Searches for a course inside a course list
 
     public static Course courseSearcher(ArrayList<Course> courses) {
@@ -11,6 +54,7 @@ public class GradeTracker {
             IO.println(courses.get(i).getName());
         }
         String courseName = IO.readln("Enter course name: ");
+        courseName.trim();
 
         for (Course course : courses) {
             if (courseName.equals(course.getName())) {
@@ -88,9 +132,10 @@ public class GradeTracker {
             IO.println("4. What do I need to achieve target grade?");
             IO.println("5. Quit");
             command = IO.readln("Select a number: ");
+            command = command.trim();
 
             if (command.equals("1")) {
-                String courseName = IO.readln("Enter course name: ");
+                String courseName = readName("Enter a course name: ");
                 Course course = new Course(courseName);
 
                 // Uses a while loop because total weight needs to be 100;
@@ -98,7 +143,7 @@ public class GradeTracker {
 
                 while ((Math.abs(100 - course.getTotal())) > 0.00001) {
                     String categoryName = IO.readln("Enter category name: ");
-                    double categoryWeight = Double.parseDouble(IO.readln("Enter category weight: "));
+                    double categoryWeight = readDouble("Enter category weight: ");
                     boolean add = course.addCategory(categoryName, categoryWeight);
 
                     if (!add) {
@@ -112,10 +157,10 @@ public class GradeTracker {
                 // Used a for loop with a predetermined number of letter grades; If cutoff is rejected, i--
                 // ignores the try
 
-                int quant = Integer.parseInt(IO.readln("How many letter grades are there? "));
+                int quant = readPositiveInt("How many letter grades are there? ");
                 for (int i = 0; i < quant; i++) {
                     String grade = IO.readln("Enter a letter grade: ");
-                    double gradeCutoff = Double.parseDouble(IO.readln("Enter the letter grade cutoff: "));
+                    double gradeCutoff = readDouble("Enter the letter grade cutoff: ");
                     if (course.addCutoff(grade, gradeCutoff)) {
                         IO.println("The grade has been added.");
                     } else {
@@ -129,10 +174,10 @@ public class GradeTracker {
             } else if (command.equals("2")) {
                 Course course = courseSearcher(courses);
                 if (!(course == null)) {
-                    String assignmentName = IO.readln("Enter assignment name: ");
-                    double assignmentWorth = Double.parseDouble(IO.readln("Enter assignment worth: "));
-                    String assignmentCategory = IO.readln("Enter category name: ");
-                    double assignmentGrade = Double.parseDouble(IO.readln("Enter assignment grade: "));
+                    String assignmentName = readName("Enter assignment name: ");
+                    double assignmentWorth = readDouble("Enter assignment worth: ");
+                    String assignmentCategory = readName("Enter category name: ");
+                    double assignmentGrade = readDouble("Enter assignment grade: ");
                     try {
                         Assignment assignment = new Assignment(assignmentName, assignmentCategory, assignmentGrade, assignmentWorth);
                         if (course.addAssignment(assignment)) {
@@ -164,6 +209,7 @@ public class GradeTracker {
                 Course course = courseSearcher(courses);
                 if (!(course == null)) {
                     String targetGrade = IO.readln("Enter target grade: ");
+                    targetGrade = targetGrade.trim();
                     if (course.getCutoff(targetGrade) == -1) {
                         IO.println("Invalid target grade.");
                     } else {
