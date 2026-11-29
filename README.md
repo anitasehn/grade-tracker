@@ -44,7 +44,8 @@ A category with at least one score is treated as fully graded in the target and 
 Course names, category names, and letter grades are case-sensitive when you type them again.
 Names cannot contain commas.
 Courses and scores cannot be edited or deleted in the program.
-Roadmap
+
+**Roadmap**
 [x] Add a course with category weights and grade cutoffs
 [x] Enter scores for each assignment
 [x] Calculate the current weighted grade and letter grade
