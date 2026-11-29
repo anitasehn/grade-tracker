@@ -87,10 +87,31 @@ public class GradeTracker {
             }
 
             if (command.equals("3")) {
-            }
-            if (command.equals("4")) {
+                boolean found = false;
+                for (int i = 0; i < courses.size(); i++) {
+                    IO.println(courses.get(i).getName());
+                }
+                String courseName = IO.readln("Enter course name: ");
+                for (Course course : courses) {
+                    if (courseName.equals(course.getName())) {
+                        found = true;
+                        double grade = course.getTotalGrade();
+                        String letterGrade = course.getLetterGrade();
+                        if (grade != -1) {
+                            IO.println("Your current score is " + String.format("%.2f", grade) + "%.");
+                            IO.println("Letter grade: " + letterGrade + ".");
+                        } else {
+                            IO.println("This course has no graded assignments.");
+                        }
+                        break;
+                    }
+                }
+                if (!found) {
+                    IO.println("The course does not exist.");
+                }
             }
 
+            if (command.equals("4")) {}
         }
     }
 }

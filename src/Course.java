@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Course {
     private String name;
@@ -65,4 +66,68 @@ public class Course {
             return false;
         }
     }
+
+    public double getCategoryGrade(String category) {
+        boolean categoryHasAssignments = false;
+        double totalScore = 0.0;
+        double totalWorth = 0.0;
+        if (categories.contains(category)) {
+            for (Assignment assignment : assignments) {
+                if (assignment.getCategory().equals(category)){
+                    categoryHasAssignments = true;
+                    totalScore += assignment.getScore();
+                    totalWorth += assignment.getWorth();
+                }
+            }
+            if (!categoryHasAssignments){
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+        return totalScore /  totalWorth * 100;
+    }
+
+    public double getTotalGrade(){
+        boolean courseHasGrades = false;
+        double totalGrade = 0.0;
+        double totalWeight = 0.0;
+        for (int i = 0; i < categories.size(); i++){
+            if (getCategoryGrade(categories.get(i)) >= 0){
+                courseHasGrades = true;
+                totalGrade += getCategoryGrade(categories.get(i)) * categoryWeights.get(i);
+                totalWeight += categoryWeights.get(i);
+            }
+        }
+        if (!courseHasGrades){
+            return -1.0;
+        }
+
+        return totalGrade /  totalWeight;
+    }
+
+    public String getLetterGrade(){
+        double grade = getTotalGrade();
+        String letter = "";
+        ArrayList<Double> cutoffsBelowGrade = new ArrayList<>();
+        if (grade == -1) {
+            return "The course has no graded assignments";
+        }
+        for (int i = 0; i < cutoffs.size(); i++){
+            if (grade >= cutoffs.get(i)){
+                cutoffsBelowGrade.add(cutoffs.get(i));
+            }
+        }
+        if (cutoffsBelowGrade.isEmpty()){
+            return "Your grade is below all cutoffs";
+        }
+        double highestCutoff = Collections.max(cutoffsBelowGrade);
+        for  (int i = 0; i < letterGrades.size(); i++){
+            if (cutoffs.get(i) == highestCutoff){
+                letter = letterGrades.get(i);
+            }
+        }
+        return letter;
+    }
 }
+
