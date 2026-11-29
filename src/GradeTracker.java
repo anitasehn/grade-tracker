@@ -124,13 +124,14 @@ public class GradeTracker {
         loadCourses(courses);
 
 
-        while (!(command.equals("5"))) {
+        while (!(command.equals("6"))) {
             IO.println("Menu:");
             IO.println("1. Add course");
             IO.println("2. Add assignment");
             IO.println("3. Calculate current grade");
             IO.println("4. What do I need to achieve target grade?");
-            IO.println("5. Quit");
+            IO.println("5. Best and worst case projection");
+            IO.println("6. Quit");
             command = IO.readln("Select a number: ");
             command = command.trim();
 
@@ -229,6 +230,14 @@ public class GradeTracker {
                 }
 
             } else if (command.equals("5")) {
+                Course course = courseSearcher(courses);
+                if (course != null) {
+                    IO.println("Worst case: " + String.format("%.2f", course.getWorstCaseGrade()) + "%");
+                    IO.println("Best case: " + String.format("%.2f", course.getBestCaseGrade()) + "%");
+                } else {
+                    IO.println("The course does not exist.");
+                }
+            }else if (command.equals("6")) {
                 saveCourses(courses);
             } else {
                 IO.println("Invalid command.");

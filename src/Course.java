@@ -154,14 +154,26 @@ public class Course {
         return totalWeight;
     }
 
-    public double getPointsNeeded(String target) {
-        double gradedWeight = getGradedWeight();
-        if (gradedWeight == 0) {
-            return getCutoff(target);
+    public double getPointsEarned() {
+        // With nothing graded, getTotalGrade returns -1, which isn't a real grade
+        if (getGradedWeight() == 0) {
+            return 0;
         }
-        double gradeWithUngraded = getTotalGrade() * gradedWeight / 100.0;
+        return getTotalGrade() * getGradedWeight() / 100.0;
+    }
 
-        return getCutoff(target) - gradeWithUngraded;
+    public double getPointsNeeded(String target) {
+        return getCutoff(target) - getPointsEarned();
+    }
+
+    // Assumes zero on all ungraded categories
+    public double getWorstCaseGrade() {
+        return getPointsEarned();
+    }
+
+    // Assumes full marks, without extra credit, on all ungraded categories
+    public double getBestCaseGrade() {
+        return getPointsEarned() + (100 - getGradedWeight());
     }
 
     public String getCourseInfo() {
